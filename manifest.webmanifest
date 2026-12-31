@@ -1,0 +1,12 @@
+{
+  "name": "Trilha de Economia Comportamental",
+  "short_name": "Eco. Comportamental",
+  "description": "Aprenda Economia Comportamental experimentando: simulações, matrizes interativas e quizzes.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f8f8",
+  "theme_color": "#0f766e",
+  "lang": "pt-BR",
+  "icons": [{ "src": "assets/img/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

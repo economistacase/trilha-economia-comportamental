@@ -1,0 +1,206 @@
+/* assets/css/sims.css — elementos das simulações (escolhas, placares, controles deslizantes, etc.). */
+
+.sim { display: grid; gap: 1rem; }
+.sim-header { display: flex; gap: 0.9rem; align-items: flex-start; }
+.sim-icon {
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  font-size: 1.7rem;
+  background: color-mix(in srgb, var(--mc) 14%, white);
+}
+.sim-title { margin: 0.1rem 0 0.2rem; font-size: var(--fs-xl); }
+.sim-subtitle { margin: 0; color: var(--ink-2); max-width: 75ch; }
+.sim-body { display: grid; gap: 0.9rem; min-width: 0; }
+.sim-prompt { font-weight: 600; margin: 0.25rem 0 0; }
+.sim-thinking { color: var(--muted); font-style: italic; animation: blink 1s ease-in-out infinite alternate; }
+@keyframes blink { from { opacity: 0.45; } to { opacity: 1; } }
+.sim-section-title { margin: 0.75rem 0 0; font-size: var(--fs-lg); }
+
+/* ---------- Cards de escolha */
+.choice-grid { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+.choice-grid--2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.choice-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  text-align: left;
+  padding: 1.1rem 1.2rem;
+  border-radius: var(--r-lg);
+  border: 2px solid var(--line);
+  background: var(--surface);
+  font: inherit;
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform var(--t-fast) var(--ease), border-color var(--t-fast), box-shadow var(--t-fast);
+  -webkit-tap-highlight-color: transparent;
+}
+.choice-card:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--mc); box-shadow: var(--shadow-md); }
+.choice-card:disabled { opacity: 0.6; cursor: default; }
+.choice-card strong { font-family: var(--font-display); font-size: var(--fs-lg); }
+.choice-card .muted { font-size: var(--fs-sm); line-height: 1.45; }
+.choice-card--compact { padding: 0.9rem 1rem; }
+.choice-card--compact strong { font-size: var(--fs-md); }
+.choice-card--mystery { border-style: dashed; background: var(--bg); }
+.choice-card.is-done { border-color: #86efac; }
+.choice-icon { font-size: 2rem; line-height: 1.1; }
+.choice-price { font-weight: 800; color: var(--brand); }
+
+/* ---------- Revelação e resultados */
+.reveal-row { display: flex; align-items: center; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+.reveal-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 1rem 1.4rem;
+  border-radius: var(--r-lg);
+  min-width: 160px;
+  animation: pop 500ms var(--ease);
+}
+.reveal-card small { font-size: var(--fs-xs); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+.reveal-card--a { background: var(--a-soft); color: var(--a-dark); }
+.reveal-card--b { background: var(--b-soft); color: var(--b-dark); }
+.reveal-vs { font-size: 1.5rem; font-weight: 900; color: var(--muted); }
+.result-banner {
+  border-radius: var(--r-md);
+  padding: 1rem 1.2rem;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+.result-banner p:last-child { margin-bottom: 0; }
+.result-big { font-family: var(--font-display); font-weight: 900; font-size: var(--fs-lg); margin-bottom: 0.35rem; }
+.round-result {
+  border-radius: var(--r-md);
+  padding: 0.75rem 1rem;
+  background: var(--bg);
+  border-left: 4px solid var(--line-2);
+  animation: page-in 260ms var(--ease);
+}
+.round-result p:last-child { margin-bottom: 0; }
+.round-result.is-ok { background: var(--ok-soft); border-color: var(--ok); }
+.round-result.is-bad { background: var(--bad-soft); border-color: var(--bad); }
+
+.scoreboard { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+.scoreboard > div {
+  flex: 1 1 120px;
+  display: flex;
+  flex-direction: column;
+  padding: 0.6rem 0.9rem;
+  border-radius: var(--r-md);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  line-height: 1.25;
+}
+.scoreboard small { font-size: var(--fs-xs); color: var(--muted); font-weight: 600; }
+.scoreboard strong { font-family: var(--font-display); font-size: var(--fs-lg); }
+
+.history-table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+.history-table th { text-align: left; font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); padding: 0.45rem 0.5rem; border-bottom: 2px solid var(--line); }
+.history-table td { padding: 0.45rem 0.5rem; border-bottom: 1px solid var(--line); }
+.history-table tr.is-you td { background: var(--a-soft); font-weight: 600; }
+
+.compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 0.7rem; }
+.compare-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--r-md);
+  border: 2px solid var(--line);
+  background: var(--surface);
+}
+.compare-card small { font-size: var(--fs-xs); color: var(--muted); font-weight: 600; }
+.compare-card strong { font-family: var(--font-display); font-size: var(--fs-xl); }
+.compare-card.is-best { border-color: var(--gold-ring); background: var(--gold-soft); }
+.compare-card--you { border-color: var(--a); }
+
+.crowd { display: grid; gap: 0.35rem; }
+.crowd p { margin: 0 0 0.2rem; font-size: var(--fs-sm); }
+.crowd-row { display: grid; grid-template-columns: minmax(110px, 200px) 1fr 3rem; gap: 0.6rem; align-items: center; font-size: var(--fs-sm); }
+.crowd-bar { height: 12px; border-radius: 999px; background: var(--bg-2); overflow: hidden; }
+.crowd-bar i { display: block; height: 100%; border-radius: inherit; background: var(--b); transition: width 600ms var(--ease); }
+.crowd-bar--a i { background: var(--a); }
+.crowd-val { text-align: right; font-weight: 700; }
+
+/* ---------- Desafio final */
+.stepper { list-style: none; display: flex; gap: 0.4rem; padding: 0; margin: 0; flex-wrap: wrap; }
+.stepper li { display: flex; align-items: center; gap: 0.4rem; padding: 0.3rem 0.8rem 0.3rem 0.3rem; border-radius: 999px; background: var(--bg-2); font-size: var(--fs-xs); font-weight: 700; color: var(--muted); }
+.stepper li span { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); }
+.stepper li.is-current { background: var(--brand-soft); color: var(--brand); }
+.stepper li.is-current span { background: var(--brand); color: #fff; }
+.stepper li.is-done { background: var(--ok-soft); color: var(--ok); }
+.option-list { display: grid; gap: 0.6rem; }
+.option-card {
+  text-align: left;
+  padding: 0.95rem 1.1rem;
+  border-radius: var(--r-md);
+  border: 2px solid var(--line);
+  background: var(--surface);
+  font: 600 var(--fs-md) / 1.4 var(--font-body);
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color var(--t-fast), background var(--t-fast), transform var(--t-fast) var(--ease);
+}
+.option-card:hover { border-color: var(--brand-2); background: var(--brand-soft); transform: translateX(3px); }
+.profile-card {
+  display: flex;
+  gap: 1.2rem;
+  align-items: flex-start;
+  padding: 1.3rem 1.4rem;
+  border-radius: var(--r-lg);
+  background: linear-gradient(135deg, var(--brand-soft), var(--gold-soft));
+  border: 1px solid #99e2d8;
+  animation: pop 600ms var(--ease);
+}
+.profile-card small { font-size: var(--fs-xs); font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--brand); }
+.profile-card h3 { font-size: var(--fs-2xl); margin: 0.1rem 0 0.4rem; }
+.profile-icon { font-size: 3.4rem; line-height: 1; }
+.profile-tip { margin: 0; font-weight: 600; color: var(--ink-2); }
+.dims { display: grid; gap: 0.5rem; }
+.dim-row { display: grid; grid-template-columns: 120px 1fr 2.5rem; gap: 0.6rem; align-items: center; font-size: var(--fs-sm); }
+.dim-track { position: relative; height: 14px; border-radius: 999px; background: var(--bg-2); }
+.dim-track::before { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; border-left: 2px solid var(--line-2); }
+.dim-track i { position: absolute; top: 0; bottom: 0; left: 50%; border-radius: 0 999px 999px 0; transition: width 700ms var(--ease); }
+.dim-track i.is-neg { left: auto; right: 50%; border-radius: 999px 0 0 999px; opacity: 0.6; }
+.dim-val { text-align: right; }
+
+@media (max-width: 640px) {
+  .crowd-row { grid-template-columns: minmax(90px, 1fr) 1.2fr 2.6rem; }
+  .profile-card { flex-direction: column; }
+  .dim-row { grid-template-columns: 100px 1fr 2rem; }
+}
+
+
+/* ---------- Escolhas marcadas, escalas e controles deslizantes */
+.choice-card.is-picked { border-color: var(--mc); background: color-mix(in srgb, var(--mc) 8%, white); }
+.scale { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.5rem; }
+.scale button { min-height: 56px; border-radius: var(--r-md); border: 2px solid var(--line-2); background: var(--surface); font: 800 var(--fs-lg) / 1 var(--font-display); color: var(--ink); cursor: pointer; }
+.scale button:hover { border-color: var(--mc); }
+.scale-ends { display: flex; justify-content: space-between; font-size: var(--fs-xs); color: var(--muted); font-weight: 600; }
+.slider { display: grid; gap: 0.5rem; max-width: 520px; }
+.slider input { width: 100%; height: 32px; accent-color: var(--brand); }
+.slider output { font-family: var(--font-display); font-weight: 900; font-size: var(--fs-xl); }
+
+/* ---------- Roda da âncora, fila e labirinto do cancelamento */
+.wheel { display: grid; place-items: center; width: 130px; height: 130px; margin-inline: auto; border-radius: 50%; border: 10px solid var(--gold-ring); background: var(--gold-soft); font: 900 2.4rem / 1 var(--font-display); }
+.wheel.is-spinning { animation: wheel-spin 900ms var(--ease); }
+@keyframes wheel-spin { from { transform: rotate(-720deg); } }
+.queue { min-height: 2rem; font-size: 1.15rem; line-height: 1.6; word-break: break-word; }
+.fake-app { border: 2px solid var(--line-2); border-radius: var(--r-lg); padding: 1.2rem; background: var(--bg); display: grid; gap: 0.8rem; }
+.fake-app h4 { margin: 0; }
+.fake-app p { margin: 0; }
+.link-btn { border: 0; background: none; padding: 0.7rem 0.2rem; font: 500 var(--fs-sm) / 1.3 var(--font-body); color: var(--muted); text-decoration: underline; cursor: pointer; text-align: left; }
+
+@media (prefers-reduced-motion: reduce) {
+  .wheel.is-spinning { animation: none; }
+}
+.option-card.is-picked { border-color: var(--brand); background: var(--brand-soft); }
+.ad-card { border: 1px solid var(--line); border-radius: var(--r-md); padding: 1rem 1.2rem; background: var(--surface); }
+.ad-card p { margin: 0 0 0.4rem; }
+.ad-card .round-result { margin-top: 0.7rem; }
+.ad-card .round-result p { margin: 0; }

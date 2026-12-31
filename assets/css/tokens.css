@@ -1,0 +1,70 @@
+/* assets/css/tokens.css — design tokens (cores, tipografia, espaçamentos).
+   Troque aqui para mudar a identidade visual da trilha inteira. */
+
+:root {
+  /* Superfícies e texto */
+  --bg: #f4f8f8;
+  --bg-2: #e6eeee;
+  --surface: #ffffff;
+  --ink: #1d1a2e;
+  --ink-2: #3b3754;
+  --muted: #625e7a;
+  --line: #dde6e6;
+  --line-2: #c3d0d0;
+
+  /* Marca */
+  --brand: #0f766e;
+  --brand-2: #0d9488;
+  --brand-soft: #d7f3ee;
+
+  /* Comparações: A = previsão clássica (azul) · B = comportamento real (rosa) */
+  --a: #2563eb;
+  --a-dark: #1d4ed8;
+  --a-soft: #dbeafe;
+  --b: #db2777;
+  --b-dark: #be185d;
+  --b-soft: #fce7f3;
+
+  /* Destaque / estados */
+  --gold: #d97706;
+  --gold-ring: #f59e0b;
+  --gold-soft: #fef3c7;
+  --ok: #15803d;
+  --ok-soft: #dcfce7;
+  --bad: #b91c1c;
+  --bad-soft: #fee2e2;
+  --warn-soft: #fff7ed;
+
+  /* Tipografia */
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Nunito", "Inter", system-ui, sans-serif;
+  --fs-xs: 0.78rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.15rem;
+  --fs-xl: 1.5rem;
+  --fs-2xl: clamp(1.7rem, 2.6vw, 2.2rem);
+  --fs-3xl: clamp(2.1rem, 4.4vw, 3.3rem);
+
+  /* Forma */
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-xl: 28px;
+  --shadow-sm: 0 1px 2px rgba(29, 26, 46, 0.06), 0 1px 3px rgba(29, 26, 46, 0.05);
+  --shadow-md: 0 4px 14px rgba(29, 26, 46, 0.08), 0 1px 3px rgba(29, 26, 46, 0.05);
+  --shadow-lg: 0 18px 40px rgba(4, 47, 46, 0.14);
+
+  /* Layout */
+  --container: 1240px;
+  --header-h: 64px;
+  --gap: clamp(1rem, 2vw, 1.5rem);
+
+  /* Movimento */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --t-fast: 150ms;
+  --t-med: 300ms;
+
+  /* Cor do módulo atual (sobrescrita por página) */
+  --mc: var(--brand);
+}

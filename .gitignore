@@ -1,0 +1,20 @@
+# Material de referência local — NÃO publicar no GitHub Pages
+# (arquivos pesados e/ou protegidos por direitos autorais)
+*.pdf
+*.doc
+*.docx
+*.pps
+*.ppt
+*.pptx
+
+# Rascunhos originais dos dados (as versões em uso estão em /data)
+javascript_videos.txt
+javascript_quizzes.txt
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Artes de divulgação (ficam só no computador)
+divulgacao/
